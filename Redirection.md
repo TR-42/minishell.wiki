@@ -6,9 +6,22 @@
 - `echo abc > a| cat`では、aに`abc`が記録され、catには何も書き込まれない。
 - `echo abc|cat<<EOF`ではheredoc側が出力される
 
+## 引数展開テスト
+
+```c:test.c
+#include <stdio.h>
+int main(int argc, char *argv[])
+{
+  for(int i=0;i<argc;i++)
+    printf("[%d]: %s\n", i, argv[i]);
+  return(0);
+}
 ```
+
+```bash
 $ ABC="ABC DEG"; ./a.out $ABC "$ABC"
 [0]: ./a.out
-[1]: ABC DEG
-[2]: ABC DEG
+[1]: ABC
+[2]: DEG
+[3]: ABC DEG
 ```
